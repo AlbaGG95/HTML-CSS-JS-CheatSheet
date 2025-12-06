@@ -1,0 +1,235 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <!--
+    El <head> guarda información "invisible" para el usuario:
+    - Metadatos
+    - Título de la pestaña
+    - Enlaces a CSS, iconos, etc.
+    -->
+    <meta charset="UTF-8">
+    <!-- Hace que la web se vea bien en móviles -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apuntes básicos de HTML, CSS y JavaScript</title>
+
+    <!--
+    Aquí enlazamos nuestro archivo de estilos CSS.
+    Gracias a esto, el HTML "usa" el diseño de index.css
+    -->
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+    <!--
+    El <body> contiene TODO lo que el usuario ve en la página:
+    texto, imágenes, botones, formularios, etc.
+    -->
+
+    <header>
+        <!--
+            <h1> es el título principal de la página.
+            Solo debería haber un <h1> por página normalmente.
+        -->
+        <h1>Apuntes básicos de HTML, CSS y JavaScript</h1>
+        <p class="subtitulo">
+            Esta página es una pequeña "chuleta" para empezar desde cero.
+        </p>
+    </header>
+
+    <main>
+        <!-- ============================ -->
+        <!-- SECCIÓN: ¿Qué es HTML?      -->
+        <!-- ============================ -->
+        <section>
+            <!--
+        <h2> se usa para títulos de secciones.
+        Es un poco más pequeño que <h1>.
+        -->
+            <h2>¿Qué es HTML?</h2>
+            <p>
+                <strong>HTML</strong> significa <em>HyperText Markup Language</em>.
+                Es el lenguaje que usamos para definir el contenido de una página web:
+                títulos, párrafos, listas, imágenes, formularios, etc.
+            </p>
+
+            <!--
+        <h3> es un subtítulo dentro de una sección (<h2>).
+        -->
+            <h3>Ideas importantes sobre HTML</h3>
+            <!--
+        Una lista (<ul> o <ol>) sirve para agrupar elementos relacionados.
+        - <ul> crea una lista con viñetas (puntos).
+        - <ol> crea una lista numerada.
+        -->
+            <ul>
+                <li>HTML estructura el contenido de la página.</li>
+                <li>Cada "pieza" de contenido se envuelve en una etiqueta (por ejemplo &lt;p&gt; para párrafos).</li>
+                <li>El navegador lee estas etiquetas y muestra la página al usuario.</li>
+            </ul>
+        </section>
+
+        <!-- ========================================= -->
+        <!-- SECCIÓN: Estructura básica de una página -->
+        <!-- ========================================= -->
+        <section>
+            <h2>Estructura básica de una página HTML</h2>
+            <p>La mayoría de páginas HTML modernas siguen una estructura similar a esta:</p>
+
+            <!--
+        <pre> y <code> se usan para mostrar código de ejemplo.
+        Aquí mostramos el esqueleto básico de una página HTML.
+            -->
+            <pre><code>&lt;!DOCTYPE html&gt;
+                &lt;html lang="es"&gt;
+                &lt;head&gt;
+                    &lt;meta charset="UTF-8"&gt;
+                    &lt;title&gt;Mi primera página&lt;/title&gt;
+                &lt;/head&gt;
+                &lt;body&gt;
+                    &lt;h1&gt;Hola mundo&lt;/h1&gt;
+                &lt;/body&gt;
+                &lt;/html&gt;
+                    </code></pre>
+        </section>
+
+        <!-- ================================ -->
+        <!-- SECCIÓN: Etiquetas más usadas   -->
+        <!-- ================================ -->
+        <section>
+            <h2>Etiquetas HTML más usadas</h2>
+
+            <h3>Párrafos &lt;p&gt;</h3>
+            <p>
+                Un párrafo se crea con la etiqueta <code>&lt;p&gt;</code>. Se usa para texto normal.
+            </p>
+
+            <h3>Listas &lt;ul&gt;, &lt;ol&gt; y &lt;li&gt;</h3>
+            <p>
+                Las listas sirven para organizar información como puntos o pasos.
+            </p>
+            <ol>
+                <li>Primero se elige si la lista será con puntos (&lt;ul&gt;) o numerada (&lt;ol&gt;).</li>
+                <li>Cada elemento de la lista se define con &lt;li&gt;.</li>
+                <li>Las listas son muy útiles para apuntes y menús.</li>
+            </ol>
+
+            <h3>Enlaces &lt;a&gt;</h3>
+            <!--
+                Un enlace (<a>) sirve para ir a otra página o sitio web.
+                El atributo href indica a dónde va el enlace.
+            -->
+            <p>
+                Un enlace lleva al usuario a otra página. Por ejemplo:
+                <a href="https://developer.mozilla.org/es/docs/Learn/Getting_started_with_the_web/HTML_basics"
+                    target="_blank">
+                    Aprende más sobre HTML (MDN)
+                </a>
+            </p>
+
+            <h3>Imágenes &lt;img&gt;</h3>
+            <!--
+                <img> muestra una imagen.
+                - src: dónde está la imagen (URL o ruta de archivo).
+                - alt: texto alternativo (muy importante para accesibilidad).
+            -->
+            <p>
+                Una imagen se inserta con <code>&lt;img&gt;</code>. Por ejemplo:
+            </p>
+            <img src="https://via.placeholder.com/300x150" alt="Ejemplo de imagen de prueba" class="imagen-ejemplo">
+            <p class="nota">
+                Esta imagen usa una URL de ejemplo. Puedes cambiarla por una imagen tuya.
+            </p>
+        </section>
+
+        <!-- ================================ -->
+        <!-- SECCIÓN: Formulario sencillo    -->
+        <!-- ================================ -->
+        <section>
+            <h2>Ejemplo de formulario básico</h2>
+            <!--
+                Un formulario (<form>) se usa para que el usuario envíe información.
+                Dentro ponemos <label> (etiquetas), <input> (campos) y <button>.
+            -->
+            <p>
+                Este formulario NO envía datos reales a ningún servidor. Solo sirve como ejemplo.
+            </p>
+
+            <form class="formulario-ejemplo">
+                <!--
+                <label> describe qué pide el campo.
+                El atributo for se conecta con el id del <input>.
+                -->
+                <div class="campo-formulario">
+                    <label for="nombre">Nombre:</label>
+                    <!--
+                        <input> crea un campo de texto.
+                        type="text" indica que es un texto normal.
+                    -->
+                    <input type="text" id="nombre" name="nombre" placeholder="Escribe tu nombre">
+                </div>
+
+                <div class="campo-formulario">
+                    <label for="email">Email:</label>
+                    <!--
+                        type="email" indica un campo de correo electrónico.
+                        Algunos navegadores validan el formato automáticamente.
+                    -->
+                    <input type="email" id="email" name="email" placeholder="Escribe tu email">
+                </div>
+
+                <!--
+                    type="submit" crea un botón que intenta enviar el formulario.
+                    En este ejemplo no tenemos un servidor, así que solo es demostración visual.
+                -->
+                <button type="submit">Enviar formulario (ejemplo)</button>
+            </form>
+        </section>
+
+        <!-- ======================================== -->
+        <!-- SECCIÓN: Interacción con JavaScript     -->
+        <!-- ======================================== -->
+        <section>
+            <h2>Mini ejemplo de interacción con JavaScript</h2>
+            <p>
+                A continuación verás un ejemplo donde HTML, CSS y JavaScript trabajan juntos.
+            </p>
+
+            <!--
+                Este párrafo tiene un id.
+                El id es un identificador ÚNICO que nos permite "encontrarlo" desde CSS y JS.
+            -->
+            <p id="texto-dinamico" class="texto-dinamico">
+                Haz clic en el botón de abajo para cambiar este texto con JavaScript.
+            </p>
+
+            <!--
+                Este botón también tiene un id.
+                JavaScript usará este id para añadirle un evento de "click".
+            -->
+            <button id="btn-cambiar-texto">
+                Cambiar texto con JavaScript
+            </button>
+
+            <p class="nota">
+                Cuando pulses el botón, el archivo <code>script.js</code> cambiará este texto
+                y su estilo usando el DOM y eventos.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p class="footer-texto">
+            Estos son apuntes básicos. Practica modificando el código para aprender más.
+        </p>
+    </footer>
+
+    <!--
+        Normalmente se recomienda cargar el JavaScript al final del <body>
+        para que el HTML se cargue primero.
+    -->
+    <script src="script.js"></script>
+</body>
+
+</html>
